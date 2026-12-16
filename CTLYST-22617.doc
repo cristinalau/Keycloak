@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>[#CTLYST-22617] Define and validate Keycloak 26 upgrade and rollback procedure</title>
+    <meta http-equiv="Content-Type" Content="application/vnd.ms-word; charset=UTF-8">
+        <style type="text/css">
+
+.tableBorder, .grid
+{
+    background-color: #fff;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableBorder td, .grid td
+{
+    vertical-align: top;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+.noPadding
+{
+    padding: 0 !important;
+}
+
+h3 .subText
+{
+    font-size: 60%;
+    font-weight: normal;
+}
+
+.tabLabel
+{
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-bottom:none;
+    padding: 2px;
+    display: inline;
+}
+
+td.blank
+{
+    padding: 0;
+    margin: 0;
+}
+
+.blank td
+{
+    border: none;
+}
+
+#descriptionArea
+{
+    margin: 0;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+hr
+{
+    border-top:1px solid #aaa;
+}
+
+hr.fullcontent
+{
+  height: 15px;
+  padding: 10px 0;
+  background: #fff url('https://pbldigitalsolutions.atlassian.net/images/icons/hr.gif') no-repeat scroll center;
+}
+
+</style>
+
+</head>
+<body>
+
+<table class="tableBorder" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" width="100%" colspan="2" valign="top">
+                            <b><a id="parent_issue_summary" href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-20347">Keycloack upgrade plan for KS</a></b>
+                <span style="font-size: 9px">(<a id="parent_issue_key" href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-20347">CTLYST-20347</a>)</span>
+                <h3 class="formtitle"><img src="https://pbldigitalsolutions.atlassian.net/images/icons/link_out_bot.gif" width="16" height="16" />
+                        [CTLYST-22617]&nbsp;<a href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-22617">Define and validate Keycloak 26 upgrade and rollback procedure</a>
+            <span class="subText">
+               Created: 14/Oct/26                   &nbsp;Updated: 16/Dec/26
+
+                                                    &nbsp;Resolved: 09/Dec/26
+                            </span>
+            </h3>
+        </td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Status:</b></td>
+        <td width="80%">DONE</td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Project:</b></td>
+        <td width="80%"><a href="https://pbldigitalsolutions.atlassian.net/secure/BrowseProject.jspa?id=12565">Catalyst</a></td>
+    </tr>
+
+        <tr>
+            <td><b>Components:</b></td>
+            <td>
+                                        <a title="Catalyst-player-service - Catalyst-player-service"
+                href="https://pbldigitalsolutions.atlassian.net/issues/?jql=project%3D12565%20AND%20%22component%22%3D20528%20ORDER%20BY%20priority%20ASC"
+            >Catalyst-player-service</a>                        </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Affects versions:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Fix versions:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+    
+            <td width="20%"><b>Parent:</b></td>
+        <td width="80%"><a href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-20347">Keycloack upgrade plan for KS</a></td>
+    </table>
+
+<br />
+<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" valign="top" width="20%">
+            <b>Type:</b>
+        </td>
+        <td bgcolor="#ffffff" valign="top"  width="30%" >
+            Task
+        </td>
+
+                    <td bgcolor="#f0f0f0">
+                <b>Priority:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap>
+                P5
+            </td>
+            </tr>
+    <tr>
+                        <td bgcolor="#f0f0f0" valign="top" width="20%">
+                <b>Reporter:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top"  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:6fb7b364-9f11-4840-b6fe-5145d8bc8d16"
+                id="word_reporter_712020:6fb7b364-9f11-4840-b6fe-5145d8bc8d16"
+                href="https://pbldigitalsolutions.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A6fb7b364-9f11-4840-b6fe-5145d8bc8d16">
+                    Nebojsa Djukanovic
+                </a>
+
+                            </td>
+        
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Assignee:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="64288ca967102fc717c2b5d5"
+                id="word_assignee_64288ca967102fc717c2b5d5"
+                href="https://pbldigitalsolutions.atlassian.net/secure/ViewProfile.jspa?accountId=64288ca967102fc717c2b5d5">
+                    Marko Vaskovic
+                </a>
+
+                            </td>
+            </tr>
+    	<tr>
+		<td bgcolor="#f0f0f0" width="20%">
+			<b>Resolution:</b>
+		</td>
+		<td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+                            Done
+                    </td>
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Votes:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+                0
+            </td>
+        
+    </tr>
+    
+        <tr>
+        <td bgcolor="#f0f0f0" width="20%">
+            <b>Labels:</b>
+        </td>
+        <td id="labels-2075621-value" class="value" bgcolor="#ffffff" valign="top" colspan="3" nowrap>
+                            None
+                    </td>
+    </tr>
+    
+    	<tr>
+        		<td bgcolor="#f0f0f0" width="20%"><b>Remaining Estimate:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Not Specified
+            		</td>
+    </tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Time Spent:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            1 day, 4 hours
+            		</td>
+	</tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Original estimate:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Not Specified
+            		</td>
+    </tr>
+    
+    </table>
+
+
+
+    <br />
+
+    	<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            
+
+                <tr>
+            <td bgcolor="#f0f0f0" width=20% valign=top>
+                <b>Attachments:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top">
+                                    <img src="https://pbldigitalsolutions.atlassian.net/images/icons/attach/text.gif" height="16" width="16" border="0" alt="Text File">
+                    kc26-rollback-membership-fix.sql &nbsp;&nbsp;&nbsp;
+                            </td>
+        </tr>
+        
+    
+
+
+    
+                        <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Component Versions:</b></td>
+                <td id="customfield_11586-2075621-value" class="value" bgcolor="#ffffff" width="80%">    Catalyst-player-service-11.17.0</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Sprint:</b></td>
+                <td id="customfield_10005-2075621-value" class="value" bgcolor="#ffffff" width="80%">2026-50 PLEX1/4 Service&amp;Data</td>
+            </tr>
+                                    <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Team:</b></td>
+                <td id="customfield_10201-2075621-value" class="value" bgcolor="#ffffff" width="80%"><div class="shorten" id="customfield_10201-field">
+    <span></span>
+</div>
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Tempo Team:</b></td>
+                <td id="customfield_10239-2075621-value" class="value" bgcolor="#ffffff" width="80%">    PDS-EU PLEX1 Shared Services&amp;Data
+</td>
+            </tr>
+                                    <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Release Notes - Impact:</b></td>
+                <td id="customfield_11646-2075621-value" class="value" bgcolor="#ffffff" width="80%">    3
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Release Notes - Visibility:</b></td>
+                <td id="customfield_11647-2075621-value" class="value" bgcolor="#ffffff" width="80%">    Low
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Risk Rating:</b></td>
+                <td id="customfield_11552-2075621-value" class="value" bgcolor="#ffffff" width="80%">    CAT-3
+</td>
+            </tr>
+                                    <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Account:</b></td>
+                <td id="customfield_10240-2075621-value" class="value" bgcolor="#ffffff" width="80%">    Maintenance
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Finance Key:</b></td>
+                <td id="customfield_11513-2075621-value" class="value" bgcolor="#ffffff" width="80%">      Maintenance_KC26
+  </td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Initiative Key:</b></td>
+                <td id="customfield_10607-2075621-value" class="value" bgcolor="#ffffff" width="80%">      KC26
+  </td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>R&amp;D:</b></td>
+                <td id="customfield_11551-2075621-value" class="value" bgcolor="#ffffff" width="80%">    FALSE
+</td>
+            </tr>
+            </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Description</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td id="descriptionArea">
+            <h3><a name="Context"></a>Context</h3>
+
+<p>The team needs confidence that Keycloak 26 can be safely deployed and rolled back in production. Current discussions identified session invalidation, authentication continuity, Responsible Gaming tracking, database migration, and rollback verification as critical upgrade concerns.</p>
+
+<p>Confidence is gained through defined, practiced and tested upgrade and rollback procedure.</p>
+
+<h3><a name="Acceptancecriteria"></a>Acceptance criteria</h3>
+
+<ul>
+	<li>Upgrade execution steps are documented.</li>
+	<li>Rollback procedure is documented and verified.</li>
+	<li>Upgrade validation checklist is created.</li>
+	<li>Known upgrade-specific test scenarios are identified and executed.</li>
+	<li>Risks and mitigations are documented.</li>
+</ul>
+
+
+<h3><a name="Tasks"></a>Tasks</h3>
+
+<ul>
+	<li>Document upgrade sequence.</li>
+	<li>Document rollback sequence.</li>
+	<li>Identify upgrade-specific validation scenarios.</li>
+	<li>Execute upgrade and rollback rehearsal.</li>
+	<li>Publish findings.</li>
+</ul>
+
+
+<h3><a name=""></a></h3>
+            <br/>
+        </td>
+    </tr>
+    </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Comments</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%" class="grid" style="margin: 0;">
+                <tr id="comment-header-2387243"><td bgcolor="#f0f0f0">
+            Comment by  
+                                                    
+                
+        
+            <a class="user-hover" rel="64288ca967102fc717c2b5d5"
+                id="word_commented_64288ca967102fc717c2b5d5"
+                href="https://pbldigitalsolutions.atlassian.net/secure/ViewProfile.jspa?accountId=64288ca967102fc717c2b5d5">
+                    Marko Vaskovic
+                </a>
+
+                                        <font size="-2">
+            [
+                <font color="#336699">26/Nov/26</font>
+
+                            ]
+            </font>
+
+        </td></tr>
+        <tr id="comment-body-2387243"><td bgcolor="#ffffff">
+            <p><b>Before the upgrade</b></p>
+
+<ul>
+	<li>must be performed after <a href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-22616" title="smart-link" class="external-link" rel="nofollow noreferrer">https://pbldigitalsolutions.atlassian.net/browse/CTLYST-22616</a>   is deployed in prod.</li>
+	<li>notify the players (banner or something) days or hours before the upgrade</li>
+</ul>
+
+
+<p><b>The upgrade</b></p>
+
+<ul>
+	<li>enable static page to prevent login. should we enable circut breaker or something else?</li>
+	<li>logout all sessions for players realm from admin console
+	<ul>
+		<li>login to admin console in keycloak-player instance</li>
+		<li>select <tt>player</tt> realm → Sessions → Sign out all active sessions in the top right corner (do not logout sessions individually    even if there is one session)</li>
+	</ul>
+	</li>
+	<li>logout all sessions for platform realm from admin console
+	<ul>
+		<li>login to admin console in keycloak-mgmt instance</li>
+		<li>select <tt>platform</tt> realm → Sessions → Sign out all active sessions in the top right corner (do not logout sessions individually even if there is one session)</li>
+	</ul>
+	</li>
+	<li>stop all keycloak pods for both instances (player and mgmt)</li>
+	<li>do the pre-deployment notes <a href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-22366?xpis=eyJicmlkZ2UiOiJzbWFydExpbmtzIiwiaWQiOiIxNzk1NzcxNTE3NTgyIiwic291cmNlIjoiamlyYS1KU1cifQ%3D%3D" title="smart-link" class="external-link" rel="nofollow noreferrer">https://pbldigitalsolutions.atlassian.net/browse/CTLYST-22366?xpis=eyJicmlkZ2UiOiJzbWFydExpbmtzIiwiaWQiOiIxNzk1NzcxNTE3NTgyIiwic291cmNlIjoiamlyYS1KU1cifQ%3D%3D</a></li>
+	<li>upgrade keycloak version number</li>
+	<li>start all keycloak pods</li>
+	<li>enable login (remove static page and disable circut breaker)</li>
+	<li>stability checks  - who does this? what is checked? josh has prod account.
+	<ul>
+		<li>login in the web/bo/cr</li>
+		<li>monitor the logs</li>
+	</ul>
+	</li>
+</ul>
+
+
+<p> <b>Rollback</b> </p>
+
+<ul>
+	<li>enable static page to prevent login. circut breaker?</li>
+	<li>logout all sessions for players realm from admin console</li>
+	<li>logout all sessions for platform realm from admin console</li>
+	<li>stop all keycloak pods for both instances (player and mgmt)</li>
+	<li>revert the pre-deployment notes <a href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-22366?xpis=eyJicmlkZ2UiOiJzbWFydExpbmtzIiwiaWQiOiIxNzk1NzcxNTE3NTgyIiwic291cmNlIjoiamlyYS1KU1cifQ%3D%3D" title="smart-link" class="external-link" rel="nofollow noreferrer">https://pbldigitalsolutions.atlassian.net/browse/CTLYST-22366?xpis=eyJicmlkZ2UiOiJzbWFydExpbmtzIiwiaWQiOiIxNzk1NzcxNTE3NTgyIiwic291cmNlIjoiamlyYS1KU1cifQ%3D%3D</a></li>
+	<li>revert keycloak version number</li>
+	<li>start all keycloak pods</li>
+	<li>enable login (remove static page and disable circut breaker)</li>
+	<li>stability checks - who does this? what is checked?  josh has prod account.
+	<ul>
+		<li>login in the web/bo/cr</li>
+		<li>monitor the logs</li>
+	</ul>
+	</li>
+</ul>
+
+        </td></tr>
+                <tr id="comment-header-2400756"><td bgcolor="#f0f0f0">
+            Comment by  
+                                                    
+                
+        
+            <a class="user-hover" rel="712020:5b2181cf-9a18-4257-a557-84524293c289"
+                id="word_commented_712020:5b2181cf-9a18-4257-a557-84524293c289"
+                href="https://pbldigitalsolutions.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A5b2181cf-9a18-4257-a557-84524293c289">
+                    Samip Karbhari
+                </a>
+
+                                        <font size="-2">
+            [
+                <font color="#336699">16/Dec/26</font>
+
+                            ]
+            </font>
+
+        </td></tr>
+        <tr id="comment-body-2400756"><td bgcolor="#ffffff">
+            <p><a href="https://pbldigitalsolutions.atlassian.net/secure/ViewProfile.jspa?accountId=64288ca967102fc717c2b5d5" class="user-hover" rel="64288ca967102fc717c2b5d5" data-account-id="64288ca967102fc717c2b5d5" accountid="64288ca967102fc717c2b5d5" rel="noreferrer">Marko Vaskovic</a> Attaching the SQL script for the KC26 rollback - it has been successfully validated under this ticket: <a href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-26022" title="smart-link" class="external-link" rel="nofollow noreferrer">https://pbldigitalsolutions.atlassian.net/browse/CTLYST-26022</a> </p>
+
+<p><span class="nobr"><a href="/rest/api/3/attachment/content/975267" title="kc26-rollback-membership-fix.sql attached to CTLYST-22617" data-attachment-type="file" data-attachment-name="kc26-rollback-membership-fix.sql" data-media-services-type="file" data-media-services-id="be9e2491-f276-432f-add2-69f365bfed83" rel="noreferrer">kc26-rollback-membership-fix.sql<sup><img class="rendericon" src="/images/icons/link_attachment_7.gif" height="7" width="7" align="absmiddle" alt="" border="0"/></sup></a></span></p>
+
+<p><b>Additional rollback step (before starting all Keycloak pods):</b></p>
+
+<ul>
+	<li>Execute the attached <tt>kc26-rollback-membership-fix.sql</tt> script against each Keycloak database schema being rolled back to KC25.</li>
+</ul>
+
+
+<p><b>Note:</b> The fix is required for both player and management Keycloak instances when they use separate database or schemas. If both instances share the same schema, a single execution would be sufficient.</p>
+        </td></tr>
+            </table>
+Generated at Wed Dec 16 20:15:12 UTC 2026 by Cristina Lau using Jira 1001.0.0-SNAPSHOT#100299-rev:3bcbcbb6576d9bb8f6a626d60bec944c91499363.
+
+</body>
+</html>
