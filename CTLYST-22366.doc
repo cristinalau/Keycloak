@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>[#CTLYST-22366] Keycloak 26 - pre deployment notes</title>
+    <meta http-equiv="Content-Type" Content="application/vnd.ms-word; charset=UTF-8">
+        <style type="text/css">
+
+.tableBorder, .grid
+{
+    background-color: #fff;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableBorder td, .grid td
+{
+    vertical-align: top;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+.noPadding
+{
+    padding: 0 !important;
+}
+
+h3 .subText
+{
+    font-size: 60%;
+    font-weight: normal;
+}
+
+.tabLabel
+{
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-bottom:none;
+    padding: 2px;
+    display: inline;
+}
+
+td.blank
+{
+    padding: 0;
+    margin: 0;
+}
+
+.blank td
+{
+    border: none;
+}
+
+#descriptionArea
+{
+    margin: 0;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+hr
+{
+    border-top:1px solid #aaa;
+}
+
+hr.fullcontent
+{
+  height: 15px;
+  padding: 10px 0;
+  background: #fff url('https://pbldigitalsolutions.atlassian.net/images/icons/hr.gif') no-repeat scroll center;
+}
+
+</style>
+
+</head>
+<body>
+
+<table class="tableBorder" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" width="100%" colspan="2" valign="top">
+                            <b><a id="parent_issue_summary" href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-20347">Keycloack upgrade plan for KS</a></b>
+                <span style="font-size: 9px">(<a id="parent_issue_key" href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-20347">CTLYST-20347</a>)</span>
+                <h3 class="formtitle"><img src="https://pbldigitalsolutions.atlassian.net/images/icons/link_out_bot.gif" width="16" height="16" />
+                        [CTLYST-22366]&nbsp;<a href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-22366">Keycloak 26 - pre deployment notes</a>
+            <span class="subText">
+               Created: 07/Oct/26                   &nbsp;Updated: 14/Dec/26
+
+                                            </span>
+            </h3>
+        </td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Status:</b></td>
+        <td width="80%">To Do</td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Project:</b></td>
+        <td width="80%"><a href="https://pbldigitalsolutions.atlassian.net/secure/BrowseProject.jspa?id=12565">Catalyst</a></td>
+    </tr>
+
+        <tr>
+            <td><b>Components:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Affects versions:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Fix versions:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+    
+            <td width="20%"><b>Parent:</b></td>
+        <td width="80%"><a href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-20347">Keycloack upgrade plan for KS</a></td>
+    </table>
+
+<br />
+<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" valign="top" width="20%">
+            <b>Type:</b>
+        </td>
+        <td bgcolor="#ffffff" valign="top"  width="30%" >
+            Task
+        </td>
+
+                    <td bgcolor="#f0f0f0">
+                <b>Priority:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap>
+                P5
+            </td>
+            </tr>
+    <tr>
+                        <td bgcolor="#f0f0f0" valign="top" width="20%">
+                <b>Reporter:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top"  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="64288ca967102fc717c2b5d5"
+                id="word_reporter_64288ca967102fc717c2b5d5"
+                href="https://pbldigitalsolutions.atlassian.net/secure/ViewProfile.jspa?accountId=64288ca967102fc717c2b5d5">
+                    Marko Vaskovic
+                </a>
+
+                            </td>
+        
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Assignee:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap  width="30%" >
+                                    Unassigned
+                            </td>
+            </tr>
+    	<tr>
+		<td bgcolor="#f0f0f0" width="20%">
+			<b>Resolution:</b>
+		</td>
+		<td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+            				Unresolved
+                    </td>
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Votes:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+                0
+            </td>
+        
+    </tr>
+    
+        <tr>
+        <td bgcolor="#f0f0f0" width="20%">
+            <b>Labels:</b>
+        </td>
+        <td id="labels-2072395-value" class="value" bgcolor="#ffffff" valign="top" colspan="3" nowrap>
+                            None
+                    </td>
+    </tr>
+    
+    	<tr>
+        		<td bgcolor="#f0f0f0" width="20%"><b>Remaining Estimate:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Not Specified
+            		</td>
+    </tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Time Spent:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            1 hour, 15 minutes
+            		</td>
+	</tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Original estimate:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Not Specified
+            		</td>
+    </tr>
+    
+    </table>
+
+
+
+    <br />
+
+    	<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            
+
+        
+    
+
+
+    
+                        <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Sprint:</b></td>
+                <td id="customfield_10005-2072395-value" class="value" bgcolor="#ffffff" width="80%"></td>
+            </tr>
+                                    <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Release Notes - Impact:</b></td>
+                <td id="customfield_11646-2072395-value" class="value" bgcolor="#ffffff" width="80%">    3
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Release Notes - Visibility:</b></td>
+                <td id="customfield_11647-2072395-value" class="value" bgcolor="#ffffff" width="80%">    Low
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Risk Rating:</b></td>
+                <td id="customfield_11552-2072395-value" class="value" bgcolor="#ffffff" width="80%">    CAT-3
+</td>
+            </tr>
+                                    <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Account:</b></td>
+                <td id="customfield_10240-2072395-value" class="value" bgcolor="#ffffff" width="80%">    Maintenance
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Finance Key:</b></td>
+                <td id="customfield_11513-2072395-value" class="value" bgcolor="#ffffff" width="80%">      Maintenance_KC26
+  </td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Initiative Key:</b></td>
+                <td id="customfield_10607-2072395-value" class="value" bgcolor="#ffffff" width="80%">      KC26
+  </td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>R&amp;D:</b></td>
+                <td id="customfield_11551-2072395-value" class="value" bgcolor="#ffffff" width="80%">    FALSE
+</td>
+            </tr>
+            </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Description</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td id="descriptionArea">
+            <p>List all pre deployment notes for Keycloak 26 bellow, applies to all tenants:</p>
+
+<hr />
+
+<ol>
+	<li>Migrate existing <tt>kid</tt>’s from keycloak-player instance <tt>/certs</tt> endpoint to environment variables.</li>
+</ol>
+
+
+<p>a. Open <tt>/certs</tt> endpoint in keycloak-player. Copy <tt>kid</tt> value for <tt>"use": "sig"</tt> and paste as a value for environment variable <tt>RSA_SIGNATURE_KID</tt> <b>in both keycloak-mgmt and keycloak-player instances</b>.<br/>
+b. Open <tt>/certs</tt> endpoint in keycloak-player. Copy <tt>kid</tt> value for <tt>"use": "enc"</tt> and paste as a value for environment variable <tt>RSA_ENCRYPTION_KID</tt> <b>only in keycloak-player</b> instance.</p>
+
+<p>Cert endpoint in kansas-sit: <a href="https://idp-player.pds-pgp-sit.pollard.tech/auth/realms/player/protocol/openid-connect/certs" class="external-link" rel="nofollow noreferrer">https://idp-player.pds-pgp-sit.pollard.tech/auth/realms/player/protocol/openid-connect/certs</a><br/>
+Cert endpoint in kansas-staging: <a href="https://idp-player.kansas-ilp-staging-ilp.pollard.tech/auth/realms/player/protocol/openid-connect/certs" class="external-link" rel="nofollow noreferrer">https://idp-player.kansas-ilp-staging-ilp.pollard.tech/auth/realms/player/protocol/openid-connect/certs</a><br/>
+Cert endpoint in kansas-preprod: <a href="https://idp-player.ilp.pds-pgp-preprod.pollard.tech/auth/realms/player/protocol/openid-connect/certs" class="external-link" rel="nofollow noreferrer">https://idp-player.ilp.pds-pgp-preprod.pollard.tech/auth/realms/player/protocol/openid-connect/certs</a><br/>
+Cert endpoint in kansas-uat: ???<br/>
+Cert endpoint in kansas-prod: <a href="https://idp-player.ilp.pgp.playonkansas.com/auth/realms/player/protocol/openid-connect/certs" class="external-link" rel="nofollow noreferrer">https://idp-player.ilp.pgp.playonkansas.com/auth/realms/player/protocol/openid-connect/certs</a></p>
+
+<p><b>NOTE:</b> Must be performed after this is done in PROD: <a href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-20666" title="smart-link" class="external-link" rel="nofollow noreferrer">https://pbldigitalsolutions.atlassian.net/browse/CTLYST-20666</a> </p>
+
+<hr />
+
+<ol>
+	<li>Update env variables in keycloak-mgmt and keycloak-player instances.
+	<ol>
+		<li>Remove “-javaagent:/opt/keycloak/providers/byte-buddy-agent-1.15.10.jar “ part from <tt>JAVA_OPTS_APPEND</tt> variable.<br/>
+Bellow is the current value of this variable that needs to be changed:
+<div class="preformatted panel" style="border-width: 1px;"><div class="preformattedContent panelContent">
+<pre>-Dkeycloak.migration.action=import -Dorg.infinispan.CONFIG=DEBUG -Dorg.infinispan.CONTAINER=DEBUG -Dorg.infinispan=TRACE -Dinfinispan.xml.file=/opt/keycloak/cache/cache-ispn.xml -Dkeycloak.config.file=/opt/keycloak/settings/keycloak.conf -Dkeycloak.migration.provider=bw-dir -Dkeycloak.migration.dir=/opt/keycloak/data/import -Dkeycloak.profile.feature.admin_fine_grained_authz=enabled -Dkeycloak.ngl.services.pam.external.port=8080 -Dkeycloak.ngl.services.pam.external.host=launch-token -Dkeycloak.profile.feature.token_exchange=enabled -Dkeycloak.migration.strategy=OVERWRITE_EXISTING -javaagent:/opt/keycloak/providers/byte-buddy-agent-1.15.10.jar -Djava.util.concurrent.ForkJoinPool.common.threadFactory=io.quarkus.bootstrap.forkjoin.QuarkusForkJoinWorkerThreadFactory</pre>
+</div></div></li>
+		<li>Change the value of <tt>BACKOFFICE_ADFS_SSO_LOGOUT_SERVICE_URL</tt> and <tt>CONTROLROOM_ADFS_SSO_LOGOUT_SERVICE_URL</tt> from “http://” to “<a href="https://”" class="external-link" rel="nofollow noreferrer">https://”</a>
+<div class="preformatted panel" style="border-width: 1px;"><div class="preformattedContent panelContent">
+<pre>- name: BACKOFFICE_ADFS_SSO_LOGOUT_SERVICE_URL
+  value: "https://"
+- name: CONTROLROOM_ADFS_SSO_LOGOUT_SERVICE_URL
+  value: "https://"</pre>
+</div></div></li>
+		<li>Add variable <tt>KEYCLOAK_FRONTEND_URL</tt> in keycloak-player instance
+<div class="preformatted panel" style="border-width: 1px;"><div class="preformattedContent panelContent">
+<pre>- name: KEYCLOAK_FRONTEND_URL
+  value: "https://{{ .Values.global.hosts.keycloakPlayer }}/auth"</pre>
+</div></div></li>
+	</ol>
+	</li>
+</ol>
+
+
+<hr />
+            <br/>
+        </td>
+    </tr>
+    </table>
+
+Generated at Wed Dec 16 20:20:16 UTC 2026 by Cristina Lau using Jira 1001.0.0-SNAPSHOT#100299-rev:3bcbcbb6576d9bb8f6a626d60bec944c91499363.
+
+</body>
+</html>
