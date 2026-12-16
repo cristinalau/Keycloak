@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>[#CTLYST-26022] Identity provider error for BO login after reverting from KC26 to KC25</title>
+    <meta http-equiv="Content-Type" Content="application/vnd.ms-word; charset=UTF-8">
+        <style type="text/css">
+
+.tableBorder, .grid
+{
+    background-color: #fff;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableBorder td, .grid td
+{
+    vertical-align: top;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+.noPadding
+{
+    padding: 0 !important;
+}
+
+h3 .subText
+{
+    font-size: 60%;
+    font-weight: normal;
+}
+
+.tabLabel
+{
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-bottom:none;
+    padding: 2px;
+    display: inline;
+}
+
+td.blank
+{
+    padding: 0;
+    margin: 0;
+}
+
+.blank td
+{
+    border: none;
+}
+
+#descriptionArea
+{
+    margin: 0;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+hr
+{
+    border-top:1px solid #aaa;
+}
+
+hr.fullcontent
+{
+  height: 15px;
+  padding: 10px 0;
+  background: #fff url('https://pbldigitalsolutions.atlassian.net/images/icons/hr.gif') no-repeat scroll center;
+}
+
+</style>
+
+</head>
+<body>
+
+<table class="tableBorder" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" width="100%" colspan="2" valign="top">
+                            <b><a id="parent_issue_summary" href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-20350">Keycloack upgrade validation issues</a></b>
+                <span style="font-size: 9px">(<a id="parent_issue_key" href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-20350">CTLYST-20350</a>)</span>
+                <h3 class="formtitle"><img src="https://pbldigitalsolutions.atlassian.net/images/icons/link_out_bot.gif" width="16" height="16" />
+                        [CTLYST-26022]&nbsp;<a href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-26022">Identity provider error for BO login after reverting from KC26 to KC25</a>
+            <span class="subText">
+               Created: 04/Dec/26                   &nbsp;Updated: 16/Dec/26
+
+                                                    &nbsp;Resolved: 16/Dec/26
+                            </span>
+            </h3>
+        </td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Status:</b></td>
+        <td width="80%">DONE</td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Project:</b></td>
+        <td width="80%"><a href="https://pbldigitalsolutions.atlassian.net/secure/BrowseProject.jspa?id=12565">Catalyst</a></td>
+    </tr>
+
+        <tr>
+            <td><b>Components:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Affects versions:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Fix versions:</b></td>
+            <td>
+                                        <a title="no_version - Old Version"
+                href="https://pbldigitalsolutions.atlassian.net/issues/?jql=project%3D12565%20AND%20%22fixVersion%22%3D134640%20ORDER%20BY%20priority%20ASC"
+            >no_version</a>                        </td>
+    </tr>
+    
+    
+            <td width="20%"><b>Parent:</b></td>
+        <td width="80%"><a href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-20350">Keycloack upgrade validation issues</a></td>
+    </table>
+
+<br />
+<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" valign="top" width="20%">
+            <b>Type:</b>
+        </td>
+        <td bgcolor="#ffffff" valign="top"  width="30%" >
+            Bug
+        </td>
+
+                    <td bgcolor="#f0f0f0">
+                <b>Priority:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap>
+                P5
+            </td>
+            </tr>
+    <tr>
+                        <td bgcolor="#f0f0f0" valign="top" width="20%">
+                <b>Reporter:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top"  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:337cd209-c3b2-442b-aa2f-0cdad672d8fa"
+                id="word_reporter_712020:337cd209-c3b2-442b-aa2f-0cdad672d8fa"
+                href="https://pbldigitalsolutions.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A337cd209-c3b2-442b-aa2f-0cdad672d8fa">
+                    Ivan Novakovic
+                </a>
+
+                            </td>
+        
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Assignee:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="712020:5b2181cf-9a18-4257-a557-84524293c289"
+                id="word_assignee_712020:5b2181cf-9a18-4257-a557-84524293c289"
+                href="https://pbldigitalsolutions.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A5b2181cf-9a18-4257-a557-84524293c289">
+                    Samip Karbhari
+                </a>
+
+                            </td>
+            </tr>
+    	<tr>
+		<td bgcolor="#f0f0f0" width="20%">
+			<b>Resolution:</b>
+		</td>
+		<td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+                            Done
+                    </td>
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Votes:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+                0
+            </td>
+        
+    </tr>
+    
+        <tr>
+        <td bgcolor="#f0f0f0" width="20%">
+            <b>Labels:</b>
+        </td>
+        <td id="labels-2108861-value" class="value" bgcolor="#ffffff" valign="top" colspan="3" nowrap>
+                            None
+                    </td>
+    </tr>
+    
+    	<tr>
+        		<td bgcolor="#f0f0f0" width="20%"><b>Remaining Estimate:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Not Specified
+            		</td>
+    </tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Time Spent:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Not Specified
+            		</td>
+	</tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Original estimate:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Not Specified
+            		</td>
+    </tr>
+    
+    </table>
+
+
+
+    <br />
+
+    	<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            
+
+                <tr>
+            <td bgcolor="#f0f0f0" width=20% valign=top>
+                <b>Attachments:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top">
+                                    <img src="https://pbldigitalsolutions.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="PNG File">
+                    image-20261204-090057.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://pbldigitalsolutions.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="PNG File">
+                    image-20261216-115913.png &nbsp;&nbsp;&nbsp;
+                                    <img src="https://pbldigitalsolutions.atlassian.net/images/icons/attach/image.gif" height="16" width="16" border="0" alt="PNG File">
+                    image-20261216-115901.png &nbsp;&nbsp;&nbsp;
+                            </td>
+        </tr>
+        
+            <tr>
+            <td bgcolor="#f0f0f0" width="20%" valign="top">
+                <b>Issue links:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" class="noPadding">
+                <table cellpadding="0" cellspacing="0" border="0" width="100%" class="blank">
+                                            <tr>
+                            <td colspan="4" bgcolor="#f0f0f0">
+                                <b>Relates</b><br/>
+                            </td>
+                        </tr>
+                                                                <tr>
+            <td>
+                relates to
+            </td>
+            <td>
+                <a href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-22988">
+                     CTLYST-22988                 </a>
+            </td>
+            <td>
+                Exploratory test run on plex1-keycloa...
+            </td>
+            <td>
+                In Progress
+            </td>
+        </tr>
+                                        </table>
+            </td>
+        </tr>
+    
+
+
+    
+                        <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Actual Result:</b></td>
+                <td id="customfield_11042-2108861-value" class="value" bgcolor="#ffffff" width="80%">      <p>After signing in instead to be redirected to BO , admins are presented with identify error message when ADFS is enabled.</p>
+
+<p><span class="image-wrap" style=""><img src="https://pbldigitalsolutions.atlassian.net/rest/api/3/attachment/content/968139" alt="image-20261204-090057.png" width="659" style="border: 0px solid black" /></span></p>
+
+<p>From logs we can see folowing error:</p>
+
+
+<div class="code panel" style="border-width: 1px;"><div class="codeContent panelContent">
+<pre class="code-sql">  ... 21 <span class="code-keyword">more</span>
+
+Caused <span class="code-keyword">by</span>: org.postgresql.util.PSQLException: ERROR: <span class="code-keyword">null</span> <span class="code-keyword">value</span> <span class="code-keyword">in</span> <span class="code-keyword">column</span> <span class="code-quote">"membership_type"</span> <span class="code-keyword">of</span> relation <span class="code-quote">"user_group_membership"</span> violates <span class="code-keyword">not</span>-<span class="code-keyword">null</span> <span class="code-keyword">constraint</span>
+
+  Detail: Failing <span class="code-keyword">row</span> <span class="code-keyword">contains</span> (65144a3c-bd2d-4220-a987-ffd40be100ca, ad0ccf4e-546a-49c0-a1f9-6516158a1288, <span class="code-keyword">null</span>).
+
+  <span class="code-keyword">at</span> org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2725)
+
+  <span class="code-keyword">at</span> org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2412)
+
+  ... 63 <span class="code-keyword">more</span>
+
+
+  Caused <span class="code-keyword">by</span>: java.<span class="code-keyword">sql</span>.BatchUpdateException: Batch entry 0 <span class="code-keyword">insert</span> <span class="code-keyword">into</span> USER_GROUP_MEMBERSHIP (GROUP_ID,USER_ID) <span class="code-keyword">values</span> ((<span class="code-quote">'65144a3c-bd2d-4220-a987-ffd40be100ca'</span>),(<span class="code-quote">'ad0ccf4e-546a-49c0-a1f9-6516158a1288'</span>)) was aborted: ERROR: <span class="code-keyword">null</span> <span class="code-keyword">value</span> <span class="code-keyword">in</span> <span class="code-keyword">column</span> <span class="code-quote">"membership_type"</span> <span class="code-keyword">of</span> relation <span class="code-quote">"user_group_membership"</span> violates <span class="code-keyword">not</span>-<span class="code-keyword">null</span> <span class="code-keyword">constraint</span>
+  Detail: Failing <span class="code-keyword">row</span> <span class="code-keyword">contains</span> (65144a3c-bd2d-4220-a987-ffd40be100ca, ad0ccf4e-546a-49c0-a1f9-6516158a1288, <span class="code-keyword">null</span>).  <span class="code-keyword">Call</span> getNextException <span class="code-keyword">to</span> see other errors <span class="code-keyword">in</span> the batch.
+	<span class="code-keyword">at</span> org.postgresql.jdbc.BatchResultHandler.handleError(BatchResultHandler.java:165)</pre>
+</div></div>
+  </td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Expected Result:</b></td>
+                <td id="customfield_11041-2108861-value" class="value" bgcolor="#ffffff" width="80%">      <p>BO admins should be redirected to BO</p>
+  </td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Steps to Reproduce:</b></td>
+                <td id="customfield_11040-2108861-value" class="value" bgcolor="#ffffff" width="80%">      <p>Set KC26 tag let it run, then revert to KC25 tag </p>
+  </td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Root Cause:</b></td>
+                <td id="customfield_10524-2108861-value" class="value" bgcolor="#ffffff" width="80%">    Migration/ Test data issue
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Close notes:</b></td>
+                <td id="customfield_11149-2108861-value" class="value" bgcolor="#ffffff" width="80%">      <p>The script to be executed during rollback has been attached to <a href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-22617" class="external-link" rel="nofollow noreferrer"><ins>CTLYST-22617</ins></a>, along with the additional rollback step and clarification on applying the fix to both Keycloak instances.</p>
+  </td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Story Points:</b></td>
+                <td id="customfield_10006-2108861-value" class="value" bgcolor="#ffffff" width="80%">    3
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Sprint:</b></td>
+                <td id="customfield_10005-2108861-value" class="value" bgcolor="#ffffff" width="80%">2026-52 PLEX1/4 Service&amp;Data, 2026-50 PLEX1/4 Service&amp;Data</td>
+            </tr>
+                                    <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Handoff Notes:</b></td>
+                <td id="customfield_10340-2108861-value" class="value" bgcolor="#ffffff" width="80%">      <p>N.A</p>
+  </td>
+            </tr>
+                                    <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Team:</b></td>
+                <td id="customfield_10201-2108861-value" class="value" bgcolor="#ffffff" width="80%"><div class="shorten" id="customfield_10201-field">
+    <span></span>
+</div>
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Tempo Team:</b></td>
+                <td id="customfield_10239-2108861-value" class="value" bgcolor="#ffffff" width="80%">    PDS-EU PLEX1 Shared Services&amp;Data
+</td>
+            </tr>
+                                    <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Release Notes:</b></td>
+                <td id="customfield_10862-2108861-value" class="value" bgcolor="#ffffff" width="80%">      N.A
+  </td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Release Notes - Impact:</b></td>
+                <td id="customfield_11646-2108861-value" class="value" bgcolor="#ffffff" width="80%">    3
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Release Notes - Visibility:</b></td>
+                <td id="customfield_11647-2108861-value" class="value" bgcolor="#ffffff" width="80%">    Low
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Risk Rating:</b></td>
+                <td id="customfield_11552-2108861-value" class="value" bgcolor="#ffffff" width="80%">    CAT-3
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Visible to the lottery:</b></td>
+                <td id="customfield_14323-2108861-value" class="value" bgcolor="#ffffff" width="80%">
+
+
+    <div class="shorten" id="customfield_14323-field">
+        							<span>LNL</span>,			        							<span>KS</span>			            </div>
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Deployed to the lottery:</b></td>
+                <td id="customfield_14697-2108861-value" class="value" bgcolor="#ffffff" width="80%">
+
+
+    <div class="shorten" id="customfield_14697-field">
+        							<span>LNL</span>,			        							<span>KS</span>			            </div>
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Category:</b></td>
+                <td id="customfield_14324-2108861-value" class="value" bgcolor="#ffffff" width="80%">    Infrastructure
+</td>
+            </tr>
+                                    <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Account:</b></td>
+                <td id="customfield_10240-2108861-value" class="value" bgcolor="#ffffff" width="80%">    Belgium Core (Reusable Feature Development)
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Finance Key:</b></td>
+                <td id="customfield_11513-2108861-value" class="value" bgcolor="#ffffff" width="80%">      Belgium Core (Reusable Feature Development)_KC26
+  </td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Initiative Key:</b></td>
+                <td id="customfield_10607-2108861-value" class="value" bgcolor="#ffffff" width="80%">      KC26
+  </td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>R&amp;D:</b></td>
+                <td id="customfield_11551-2108861-value" class="value" bgcolor="#ffffff" width="80%">    FALSE
+</td>
+            </tr>
+                                    <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Affected Environment:</b></td>
+                <td id="customfield_11249-2108861-value" class="value" bgcolor="#ffffff" width="80%">
+
+
+    <div class="shorten" id="customfield_11249-field">
+        							<span>TEST</span>			            </div>
+</td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Reopen Count:</b></td>
+                <td id="customfield_10532-2108861-value" class="value" bgcolor="#ffffff" width="80%">    0
+</td>
+            </tr>
+            </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Description</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td id="descriptionArea">
+            <p>After Reverting KC26 tag on phoneix-bo1 to KC25 tag admins cant login to Backoffice. </p>
+            <br/>
+        </td>
+    </tr>
+    </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Comments</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%" class="grid" style="margin: 0;">
+                <tr id="comment-header-2400238"><td bgcolor="#f0f0f0">
+            Comment by  
+                                                    
+                
+        
+            <a class="user-hover" rel="712020:337cd209-c3b2-442b-aa2f-0cdad672d8fa"
+                id="word_commented_712020:337cd209-c3b2-442b-aa2f-0cdad672d8fa"
+                href="https://pbldigitalsolutions.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A337cd209-c3b2-442b-aa2f-0cdad672d8fa">
+                    Ivan Novakovic
+                </a>
+
+                                        <font size="-2">
+            [
+                <font color="#336699">16/Dec/26</font>
+
+                            ]
+            </font>
+
+        </td></tr>
+        <tr id="comment-body-2400238"><td bgcolor="#ffffff">
+            <p>Verified on BO1. After upgrading to KC26, I scaled down KC and ran the following SQL per the Blue Stream Refinement meeting:</p>
+
+<div class="code panel" style="border-width: 1px;"><div class="codeContent panelContent">
+<pre class="code-sql"><span class="code-keyword">ALTER</span> <span class="code-keyword">TABLE</span> user_group_membership 
+    <span class="code-keyword">ALTER</span> <span class="code-keyword">COLUMN</span> membership_type <span class="code-keyword">SET</span> <span class="code-keyword">DEFAULT</span> <span class="code-quote">'UNMANAGED'</span>;</pre>
+</div></div>
+
+<p>Then I changed the KC tag to release tag 4.35.0 and scaled up Keycloak. Once KC was running:</p>
+
+<ul>
+	<li>I successfully logged into the web app as a player.</li>
+	<li>I logged into the KC console and confirmed KC reverted to KC25.</li>
+	<li>I logged into BO and CR successfully.</li>
+</ul>
+
+        </td></tr>
+                <tr id="comment-header-2400239"><td bgcolor="#f0f0f0">
+            Comment by  
+                                                    
+                
+        
+            <a class="user-hover" rel="712020:337cd209-c3b2-442b-aa2f-0cdad672d8fa"
+                id="word_commented_712020:337cd209-c3b2-442b-aa2f-0cdad672d8fa"
+                href="https://pbldigitalsolutions.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A337cd209-c3b2-442b-aa2f-0cdad672d8fa">
+                    Ivan Novakovic
+                </a>
+
+                                        <font size="-2">
+            [
+                <font color="#336699">16/Dec/26</font>
+
+                            ]
+            </font>
+
+        </td></tr>
+        <tr id="comment-body-2400239"><td bgcolor="#ffffff">
+            <p><span class="image-wrap" style=""><img src="https://pbldigitalsolutions.atlassian.net/rest/api/3/attachment/content/974905" alt="image-20261216-115901.png" width="569" style="border: 0px solid black" /></span></p>
+
+<p><span class="image-wrap" style=""><img src="https://pbldigitalsolutions.atlassian.net/rest/api/3/attachment/content/974904" alt="image-20261216-115913.png" width="569" style="border: 0px solid black" /></span></p>
+        </td></tr>
+                <tr id="comment-header-2400761"><td bgcolor="#f0f0f0">
+            Comment by  
+                                                    
+                
+        
+            <a class="user-hover" rel="712020:5b2181cf-9a18-4257-a557-84524293c289"
+                id="word_commented_712020:5b2181cf-9a18-4257-a557-84524293c289"
+                href="https://pbldigitalsolutions.atlassian.net/secure/ViewProfile.jspa?accountId=712020%3A5b2181cf-9a18-4257-a557-84524293c289">
+                    Samip Karbhari
+                </a>
+
+                                        <font size="-2">
+            [
+                <font color="#336699">16/Dec/26</font>
+
+                            ]
+            </font>
+
+        </td></tr>
+        <tr id="comment-body-2400761"><td bgcolor="#ffffff">
+            <p>The script to be executed during rollback has been attached to <a href="https://pbldigitalsolutions.atlassian.net/browse/CTLYST-22617" class="external-link" rel="nofollow noreferrer">CTLYST-22617</a>, along with the additional rollback step and clarification on applying the fix to both Keycloak instances.</p>
+        </td></tr>
+            </table>
+Generated at Wed Dec 16 19:44:31 UTC 2026 by Cristina Lau using Jira 1001.0.0-SNAPSHOT#100299-rev:3bcbcbb6576d9bb8f6a626d60bec944c91499363.
+
+</body>
+</html>
